@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LearnSpace — A modern online learning resource hub for curated notes, programming tutorials, previous question papers, and smart bookmarking." />
+  <title>LearnSpace — Online Learning Resource Hub</title>
+
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="LearnSpace Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#172554" />
+                <stop offset="100%" stop-color="#7C3AED" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#logoGrad)" />
+            <path d="M9 12.5L18 8L27 12.5L18 17L9 12.5Z" fill="#FFFFFF" />
+            <path d="M12.5 16.2V22.2C12.5 22.2 14.8 25 18 25C21.2 25 23.5 22.2 23.5 22.2V16.2L18 19L12.5 16.2Z" fill="#EDE9FE" fill-opacity="0.95" />
+            <path d="M27 13.5V20.5" stroke="#DDD6FE" stroke-width="2" stroke-linecap="round" />
+            <circle cx="27" cy="21.5" r="1.5" fill="#DDD6FE" />
+          </svg>
+        </span>
+        <span class="brand-text">Learn<span>Space</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#subjects" class="nav-link">Subjects</a>
+        <a href="#resources" class="nav-link">Resources</a>
+        <a href="#tutorials" class="nav-link">Tutorials</a>
+        <a href="#question-papers" class="nav-link">Question Papers</a>
+        <a href="#bookmarks" class="nav-link nav-bookmark-link">
+          Bookmarks
+          <span class="nav-badge" id="navBookmarkCount" aria-label="Saved bookmarks count">0</span>
+        </a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#resources" class="btn btn-primary btn-sm nav-cta">Explore Resources</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <a href="#home" class="mobile-link active">Home</a>
+        <a href="#subjects" class="mobile-link">Subjects</a>
+        <a href="#resources" class="mobile-link">Resources</a>
+        <a href="#tutorials" class="mobile-link">Tutorials</a>
+        <a href="#question-papers" class="mobile-link">Question Papers</a>
+        <a href="#bookmarks" class="mobile-link mobile-bookmark-link">
+          Bookmarks
+          <span class="nav-badge" id="mobileBookmarkCount">0</span>
+        </a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="#resources" class="btn btn-primary btn-full mobile-cta">Explore Resources</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-content reveal">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Curated Academic Platform &middot; Built for Students</span>
+          </div>
+
+          <h1 class="hero-title">
+            Learn Smarter.<br />
+            <span class="gradient-text">Grow Faster.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Everything you need to succeed in your academic journey, all in one place.
+            Access faculty-aligned notes, interactive coding tracks, and past exam papers without the clutter.
+          </p>
+
+          <!-- Hero Search Bar -->
+          <div class="hero-search-wrapper">
+            <form class="hero-search" id="heroSearchForm" role="search" autocomplete="off">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="heroSearchInput"
+                placeholder="Search notes, Python, Data Structures, SQL, or exam papers..."
+                aria-label="Search learning resources"
+              />
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+              <button type="submit" class="btn btn-primary btn-search">Search</button>
+            </form>
+            <div class="hero-quick-results" id="heroQuickResults" role="listbox" aria-label="Quick search results"></div>
+          </div>
+
+          <!-- Hero CTA Buttons -->
+          <div class="hero-ctas">
+            <a href="#resources" class="btn btn-primary btn-lg">
+              <span>Explore Learning Resources</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#subjects" class="btn btn-secondary btn-lg">
+              <span>Browse Subjects</span>
+            </a>
+          </div>
+
+          <!-- Hero Statistics Cards -->
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value"><span class="counter" data-target="140">0</span>+</div>
+                <div class="stat-label">Learning Resources</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value"><span class="counter" data-target="6">0</span> Core</div>
+                <div class="stat-label">Academic Subjects</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-navy" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value"><span class="counter" data-target="114">0</span>+</div>
+                <div class="stat-label">Guided Tutorials</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Educational Illustration -->
+        <div class="hero-visual reveal reveal-delay-1" aria-hidden="true">
+          <div class="hero-illustration-frame">
+            <svg viewBox="0 0 540 460" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+              <defs>
+                <linearGradient id="heroCardGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#172554" />
+                  <stop offset="100%" stop-color="#312E81" />
+                </linearGradient>
+                <linearGradient id="purpleAccent" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#7C3AED" />
+                  <stop offset="100%" stop-color="#A78BFA" />
+                </linearGradient>
+                <linearGradient id="softBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#EDE9FE" />
+                  <stop offset="100%" stop-color="#E0E7FF" />
+                </linearGradient>
+                <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+                  <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#172554" flood-opacity="0.12" />
+                </filter>
+                <filter id="floatShadow" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#172554" flood-opacity="0.14" />
+                </filter>
+              </defs>
+
+              <!-- Backdrop Organic Shape -->
+              <rect x="44" y="34" width="452" height="392" rx="40" fill="url(#softBg)" />
+              <circle cx="430" cy="88" r="56" fill="#DDD6FE" opacity="0.65" />
+              <circle cx="96" cy="368" r="68" fill="#C7D2FE" opacity="0.55" />
+
+              <!-- Main Workspace Window -->
+              <g filter="url(#cardShadow)">
+                <rect x="76" y="76" width="388" height="296" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+                <!-- Window Top Bar -->
+                <rect x="76" y="76" width="388" height="44" rx="22" fill="#F8FAFC" />
+                <rect x="76" y="102" width="388" height="18" fill="#F8FAFC" />
+                <line x1="76" y1="120" x2="464" y2="120" stroke="#E2E8F0" stroke-width="1" />
+                <circle cx="104" cy="98" r="5" fill="#CBD5E1" />
+                <circle cx="122" cy="98" r="5" fill="#CBD5E1" />
+                <circle cx="140" cy="98" r="5" fill="#7C3AED" opacity="0.7" />
+                <rect x="172" y="90" width="160" height="16" rx="8" fill="#EDE9FE" />
+                <rect x="184" y="95" width="76" height="6" rx="3" fill="#7C3AED" opacity="0.45" />
+
+                <!-- Left Mini Sidebar -->
+                <rect x="98" y="140" width="128" height="106" rx="14" fill="url(#heroCardGrad)" />
+                <circle cx="120" cy="164" r="10" fill="#7C3AED" />
+                <path d="M116 164L119 167L125 161" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="138" y="159" width="66" height="7" rx="3.5" fill="#FFFFFF" opacity="0.9" />
+                <rect x="110" y="188" width="100" height="6" rx="3" fill="#CBD5E1" opacity="0.45" />
+                <rect x="110" y="202" width="80" height="6" rx="3" fill="#CBD5E1" opacity="0.3" />
+                <!-- Mini Progress Bar -->
+                <rect x="110" y="222" width="100" height="8" rx="4" fill="#FFFFFF" opacity="0.18" />
+                <rect x="110" y="222" width="74" height="8" rx="4" fill="url(#purpleAccent)" />
+
+                <!-- Right Content Cards Inside Window -->
+                <rect x="242" y="140" width="200" height="52" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+                <rect x="256" y="153" width="26" height="26" rx="8" fill="#EDE9FE" />
+                <path d="M263 166L267 170L275 162" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="292" y="156" width="104" height="7" rx="3.5" fill="#172554" />
+                <rect x="292" y="170" width="74" height="5.5" rx="2.75" fill="#94A3B8" />
+
+                <rect x="242" y="202" width="200" height="52" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+                <rect x="256" y="215" width="26" height="26" rx="8" fill="#DBEAFE" />
+                <path d="M264 228H274M269 223V233" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" />
+                <rect x="292" y="218" width="118" height="7" rx="3.5" fill="#172554" />
+                <rect x="292" y="232" width="84" height="5.5" rx="2.75" fill="#94A3B8" />
+
+                <!-- Chart Area -->
+                <rect x="98" y="264" width="344" height="88" rx="14" fill="#F8FAFC" stroke="#E2E8F0" />
+                <rect x="116" y="280" width="96" height="8" rx="4" fill="#172554" />
+                <rect x="116" y="295" width="60" height="5" rx="2.5" fill="#94A3B8" />
+                <!-- Bars -->
+                <rect x="252" y="314" width="18" height="24" rx="5" fill="#DDD6FE" />
+                <rect x="280" y="302" width="18" height="36" rx="5" fill="#C4B5FD" />
+                <rect x="308" y="290" width="18" height="48" rx="5" fill="#A78BFA" />
+                <rect x="336" y="306" width="18" height="32" rx="5" fill="#C4B5FD" />
+                <rect x="364" y="278" width="18" height="60" rx="5" fill="url(#purpleAccent)" />
+                <rect x="392" y="286" width="18" height="52" rx="5" fill="#172554" />
+              </g>
+
+              <!-- Floating Card: Progress Ring -->
+              <g class="float-slow" filter="url(#floatShadow)">
+                <rect x="34" y="138" width="128" height="68" rx="16" fill="#FFFFFF" stroke="#EDE9FE" stroke-width="1.5" />
+                <circle cx="70" cy="172" r="20" fill="#F5F3FF" />
+                <circle cx="70" cy="172" r="16" stroke="#DDD6FE" stroke-width="4" fill="none" />
+                <circle cx="70" cy="172" r="16" stroke="#7C3AED" stroke-width="4" fill="none" stroke-dasharray="100" stroke-dashoffset="16" stroke-linecap="round" transform="rotate(-90 70 172)" />
+                <text x="70" y="176" text-anchor="middle" fill="#172554" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">84%</text>
+                <text x="100" y="168" fill="#172554" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Mastery</text>
+                <text x="100" y="182" fill="#64748B" font-family="Inter, sans-serif" font-size="9.5">This Week</text>
+              </g>
+
+              <!-- Floating Card: Saved Bookmarks -->
+              <g class="float-reverse" filter="url(#floatShadow)">
+                <rect x="358" y="34" width="150" height="58" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+                <rect x="372" y="47" width="32" height="32" rx="10" fill="url(#purpleAccent)" />
+                <path d="M383 56C383 54.8954 383.895 54 385 54H391C392.105 54 393 54.8954 393 56V70L388 66.5L383 70V56Z" fill="#FFFFFF" />
+                <text x="414" y="61" fill="#172554" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Bookmarked</text>
+                <text x="414" y="75" fill="#7C3AED" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Synced offline</text>
+              </g>
+
+              <!-- Floating Card: Code Badge -->
+              <g class="float-medium" filter="url(#floatShadow)">
+                <rect x="336" y="352" width="174" height="62" rx="16" fill="#172554" />
+                <rect x="350" y="366" width="34" height="34" rx="10" fill="#7C3AED" fill-opacity="0.35" />
+                <path d="M363 378L358 383L363 388M371 378L376 383L371 388" stroke="#EDE9FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="396" y="380" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">6 Coding Tracks</text>
+                <text x="396" y="395" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">Python &middot; JS &middot; SQL &middot; DSA</text>
+              </g>
+
+              <!-- Subtle Sparkle Accents -->
+              <path d="M52 292L55 301L64 304L55 307L52 316L49 307L40 304L49 301L52 292Z" fill="#7C3AED" opacity="0.55" />
+              <circle cx="492" cy="212" r="5" fill="#7C3AED" opacity="0.4" />
+              <circle cx="242" cy="408" r="7" fill="#172554" opacity="0.18" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Subjects Section -->
+    <section class="section subjects-section" id="subjects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Featured Subjects</span>
+          <h2 class="section-title">Master every core discipline</h2>
+          <p class="section-subtitle">
+            Structured study tracks organized by university subjects. Click any subject to jump straight to its curated resources.
+          </p>
+        </div>
+
+        <div class="subjects-grid" id="subjectsGrid">
+          <!-- Subject cards rendered dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Resources Section -->
+    <section class="section resources-section" id="resources">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <span class="section-eyebrow">Resource Library</span>
+            <h2 class="section-title">Handpicked learning resources</h2>
+            <p class="section-subtitle">
+              Notes, visual cheat sheets, video playlists, e-books, and lab manuals built to make revision effortless.
+            </p>
+          </div>
+          <div class="results-counter" id="resourceResultsCount" aria-live="polite">Showing 12 resources</div>
+        </div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="filter-toolbar reveal">
+          <div class="filter-search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="resourceSearchInput"
+              placeholder="Filter resources by title, topic, or subject..."
+              aria-label="Filter learning resources"
+            />
+          </div>
+
+          <div class="filter-select-wrap">
+            <label for="subjectFilterSelect" class="sr-only">Filter by subject</label>
+            <select id="subjectFilterSelect" aria-label="Filter by subject">
+              <option value="All">All Subjects</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Web Technologies">Web Technologies</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Data Science & AI">Data Science &amp; AI</option>
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="Electronics & Systems">Electronics &amp; Systems</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Reset</button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-pills reveal" id="categoryFilterPills" role="tablist" aria-label="Resource categories">
+          <button type="button" class="filter-pill active" data-category="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-pill" data-category="Notes" role="tab" aria-selected="false">Notes</button>
+          <button type="button" class="filter-pill" data-category="Video" role="tab" aria-selected="false">Video</button>
+          <button type="button" class="filter-pill" data-category="Cheat Sheet" role="tab" aria-selected="false">Cheat Sheet</button>
+          <button type="button" class="filter-pill" data-category="E-Book" role="tab" aria-selected="false">E-Book</button>
+          <button type="button" class="filter-pill" data-category="Lab Manual" role="tab" aria-selected="false">Lab Manual</button>
+        </div>
+
+        <!-- Resources Grid -->
+        <div class="resources-grid" id="resourcesGrid">
+          <!-- Resource cards rendered dynamically by script.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="resourcesEmptyState">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </div>
+          <h3>No matching resources found</h3>
+          <p>Try adjusting your search keywords or resetting the category and subject filters.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="emptyResetBtn">Clear all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programming Tutorials Section -->
+    <section class="section tutorials-section" id="tutorials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Programming Tutorials</span>
+          <h2 class="section-title">Build real coding confidence</h2>
+          <p class="section-subtitle">
+            Step-by-step guided tracks with interactive code examples and live progress tracking saved right in your browser.
+          </p>
+        </div>
+
+        <div class="tutorials-grid" id="tutorialsGrid">
+          <!-- Tutorial cards rendered dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Question Papers Section -->
+    <section class="section papers-section" id="question-papers">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <span class="section-eyebrow">Exam Preparation</span>
+            <h2 class="section-title">Question Paper Library</h2>
+            <p class="section-subtitle">
+              Practice with organized semester-wise previous exam papers ready to preview or download in one click.
+            </p>
+          </div>
+
+          <div class="paper-filters">
+            <select id="paperSemesterFilter" aria-label="Filter by semester">
+              <option value="All">All Semesters</option>
+              <option value="Semester 1">Semester 1</option>
+              <option value="Semester 2">Semester 2</option>
+              <option value="Semester 3">Semester 3</option>
+              <option value="Semester 4">Semester 4</option>
+              <option value="Semester 5">Semester 5</option>
+              <option value="Semester 6">Semester 6</option>
+            </select>
+            <select id="paperYearFilter" aria-label="Filter by academic year">
+              <option value="All">All Years</option>
+              <option value="2025–26">2025–26</option>
+              <option value="2024–25">2024–25</option>
+              <option value="2023–24">2023–24</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="papers-card reveal">
+          <div class="papers-table-head" aria-hidden="true">
+            <span>Question Paper &amp; Subject</span>
+            <span>Semester</span>
+            <span>Academic Year</span>
+            <span>Type</span>
+            <span class="text-right">Action</span>
+          </div>
+          <div class="papers-list" id="papersList">
+            <!-- Papers rendered dynamically by script.js -->
+          </div>
+          <div class="empty-state compact hidden" id="papersEmptyState">
+            <h3>No question papers match this filter</h3>
+            <p>Select a different semester or academic year to view available papers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bookmarks Section -->
+    <section class="section bookmarks-section" id="bookmarks">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <span class="section-eyebrow">Your Personal Shelf</span>
+            <h2 class="section-title">Saved Bookmarks</h2>
+            <p class="section-subtitle">
+              Keep important notes, cheat sheets, and videos handy for quick exam revision. Stored automatically on this device.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="clearBookmarksBtn">
+            Clear All Saved
+          </button>
+        </div>
+
+        <div class="resources-grid" id="bookmarksGrid">
+          <!-- Bookmarked cards rendered dynamically by script.js -->
+        </div>
+
+        <div class="empty-state bookmark-empty-state" id="bookmarksEmptyState">
+          <div class="empty-icon empty-icon-lavender" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h3>No bookmarks saved yet</h3>
+          <p>Tap the bookmark icon on any learning resource card to pin it here for instant access later.</p>
+          <a href="#resources" class="btn btn-primary btn-sm">Browse Resources</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+      <div class="container about-container">
+        <div class="about-visual reveal" aria-hidden="true">
+          <div class="about-illustration-card">
+            <svg viewBox="0 0 480 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="about-svg">
+              <defs>
+                <linearGradient id="aboutNavy" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#172554" />
+                  <stop offset="100%" stop-color="#2E1065" />
+                </linearGradient>
+                <linearGradient id="aboutPurple" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#7C3AED" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+
+              <rect x="18" y="18" width="444" height="384" rx="34" fill="#EDE9FE" opacity="0.6" />
+              <circle cx="96" cy="100" r="64" fill="#DDD6FE" opacity="0.7" />
+              <circle cx="388" cy="316" r="72" fill="#C7D2FE" opacity="0.55" />
+
+              <!-- Stacked Knowledge Sheets -->
+              <rect x="86" y="72" width="268" height="240" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" transform="rotate(-4 86 72)" />
+              <rect x="92" y="88" width="286" height="248" rx="22" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+
+              <!-- Top Banner in Card -->
+              <rect x="116" y="114" width="238" height="72" rx="14" fill="url(#aboutNavy)" />
+              <circle cx="148" cy="150" r="18" fill="url(#aboutPurple)" />
+              <path d="M148 140L158 145L148 150L138 145L148 140Z" fill="#FFFFFF" />
+              <path d="M142 148.5V155C142 155 144.8 157.5 148 157.5C151.2 157.5 154 155 154 155V148.5" stroke="#EDE9FE" stroke-width="1.5" stroke-linecap="round" />
+              <rect x="178" y="138" width="128" height="9" rx="4.5" fill="#FFFFFF" />
+              <rect x="178" y="154" width="88" height="6" rx="3" fill="#CBD5E1" opacity="0.7" />
+
+              <!-- Checklist Items -->
+              <rect x="116" y="204" width="238" height="34" rx="10" fill="#F8FAFC" />
+              <circle cx="136" cy="221" r="9" fill="#EDE9FE" />
+              <path d="M132 221L135 224L140.5 218.5" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="156" y="217" width="142" height="8" rx="4" fill="#1E293B" opacity="0.8" />
+
+              <rect x="116" y="248" width="238" height="34" rx="10" fill="#F8FAFC" />
+              <circle cx="136" cy="265" r="9" fill="#EDE9FE" />
+              <path d="M132 265L135 268L140.5 262.5" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="156" y="261" width="120" height="8" rx="4" fill="#1E293B" opacity="0.65" />
+
+              <rect x="116" y="292" width="238" height="24" rx="8" fill="#F5F3FF" />
+              <rect x="128" y="301" width="214" height="6" rx="3" fill="#DDD6FE" />
+              <rect x="128" y="301" width="166" height="6" rx="3" fill="url(#aboutPurple)" />
+
+              <!-- Floating Badge Bottom Right -->
+              <rect x="272" y="286" width="166" height="74" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+              <circle cx="308" cy="323" r="20" fill="#172554" />
+              <path d="M300 327L305 321L309 325L316 317" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="338" y="319" fill="#172554" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">98% Ready</text>
+              <text x="338" y="336" fill="#64748B" font-family="Inter, sans-serif" font-size="10">Exam Confidence</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="about-content reveal reveal-delay-1">
+          <span class="section-eyebrow">About LearnSpace</span>
+          <h2 class="section-title">Designed to help students learn with clarity</h2>
+          <p class="about-lead">
+            LearnSpace was created to replace scattered folders, broken links, and overwhelming PDFs with one calm, beautifully organized academic platform.
+          </p>
+          <p class="about-text">
+            Whether you are preparing for semester exams, revising Web Essentials fundamentals, or practicing Data Structures before placements, LearnSpace keeps every high-value study asset just a click away.
+          </p>
+
+          <div class="benefits-grid">
+            <div class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Curated &amp; Syllabus-Aligned</h3>
+                <p>Structured around core university subjects so every minute of study counts.</p>
+              </div>
+            </div>
+
+            <div class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Hands-On Coding Tracks</h3>
+                <p>Practical snippets, difficulty guides, and saved progress for six languages.</p>
+              </div>
+            </div>
+
+            <div class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Exam Paper Vault</h3>
+                <p>Organized by semester and academic year for stress-free exam rehearsal.</p>
+              </div>
+            </div>
+
+            <div class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Instant Local Bookmarks</h3>
+                <p>Pin favorite resources to your shelf without even creating an account.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="why-metrics">
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>Free for students</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>24/7</strong>
+              <span>Self-paced learning</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>Fast</strong>
+              <span>Zero-clutter UI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">We&rsquo;d love to hear from you</h2>
+          <p class="section-subtitle">
+            Have a question, found a helpful resource to contribute, or need support? Send us a message below.
+          </p>
+        </div>
+
+        <div class="contact-card reveal">
+          <!-- Left Info Column -->
+          <div class="contact-info">
+            <div class="contact-info-glow" aria-hidden="true"></div>
+            <div>
+              <h3>Let&rsquo;s build better learning together</h3>
+              <p class="contact-info-lead">
+                Our student-focused academic team reviews resource suggestions, feedback, and collaboration inquiries promptly.
+              </p>
+
+              <div class="contact-details">
+                <div class="contact-detail-item">
+                  <span class="detail-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="detail-label">Email</span>
+                    <a href="mailto:hello@learnspace.edu" class="detail-value">hello@learnspace.edu</a>
+                  </div>
+                </div>
+
+                <div class="contact-detail-item">
+                  <span class="detail-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="detail-label">Campus Hub</span>
+                    <span class="detail-value">Department of Computer Science</span>
+                  </div>
+                </div>
+
+                <div class="contact-detail-item">
+                  <span class="detail-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="detail-label">Response Time</span>
+                    <span class="detail-value">Within 24 hours on weekdays</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-status-pill">
+              <span class="status-dot-green" aria-hidden="true"></span>
+              Accepting community resource submissions
+            </div>
+          </div>
+
+          <!-- Right Form Column -->
+          <div class="contact-form-wrap">
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName">Full Name</label>
+                  <input type="text" id="contactName" name="name" placeholder="e.g. Ananya Sharma" required />
+                  <span class="field-error" id="nameError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactEmail">Email Address</label>
+                  <input type="email" id="contactEmail" name="email" placeholder="you@university.edu" required />
+                  <span class="field-error" id="emailError" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" name="subject" placeholder="Resource suggestion, question, or feedback" required />
+                <span class="field-error" id="subjectError" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <div class="label-with-counter">
+                  <label for="contactMessage">Message</label>
+                  <span class="char-counter" id="messageCharCount">0 / 500</span>
+                </div>
+                <textarea id="contactMessage" name="message" rows="5" maxlength="500" placeholder="Tell us how we can help you or which subject resource you'd like added..." required></textarea>
+                <span class="field-error" id="messageError" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-full" id="contactSubmitBtn">
+                <span>Send Message</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+
+            <!-- Success Message -->
+            <div class="contact-success hidden" id="contactSuccess" role="status" aria-live="polite">
+              <div class="success-icon-circle" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3>Message sent successfully!</h3>
+              <p id="contactSuccessText">Thank you for reaching out. We will get back to you within 24 hours.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="sendAnotherBtn">Send another message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand footer-brand">
+            <span class="brand-logo" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="36" height="36" rx="10" fill="#7C3AED" />
+                <path d="M9 12.5L18 8L27 12.5L18 17L9 12.5Z" fill="#FFFFFF" />
+                <path d="M12.5 16.2V22.2C12.5 22.2 14.8 25 18 25C21.2 25 23.5 22.2 23.5 22.2V16.2L18 19L12.5 16.2Z" fill="#EDE9FE" />
+                <path d="M27 13.5V20.5" stroke="#DDD6FE" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="brand-text">Learn<span>Space</span></span>
+          </a>
+          <p class="footer-desc">
+            A premium online learning resource hub helping students discover structured notes, guided programming tutorials, and exam-ready question papers in one clean space.
+          </p>
+          <div class="footer-socials" aria-label="Social links">
+            <a href="#contact" aria-label="Email LearnSpace" title="Email">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a href="#resources" aria-label="Explore Library" title="Library">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </a>
+            <a href="#tutorials" aria-label="Coding Tutorials" title="Code">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </a>
+            <a href="#question-papers" aria-label="Question Papers" title="Papers">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#subjects">Featured Subjects</a></li>
+            <li><a href="#bookmarks">Saved Bookmarks</a></li>
+            <li><a href="#about">About LearnSpace</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Learning Hub</h4>
+          <ul>
+            <li><a href="#resources">Study Notes &amp; PDFs</a></li>
+            <li><a href="#resources" data-footer-cat="Cheat Sheet">Visual Cheat Sheets</a></li>
+            <li><a href="#resources" data-footer-cat="Video">Curated Video Lectures</a></li>
+            <li><a href="#tutorials">Programming Tutorials</a></li>
+            <li><a href="#question-papers">Question Papers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <span>Email:</span>
+              <a href="mailto:hello@learnspace.edu">hello@learnspace.edu</a>
+            </li>
+            <li>
+              <span>Support:</span>
+              <a href="mailto:support@learnspace.edu">support@learnspace.edu</a>
+            </li>
+            <li>
+              <span>Hours:</span>
+              <span>Mon &ndash; Sat, 9:00 AM &ndash; 6:00 PM</span>
+            </li>
+            <li>
+              <span>Location:</span>
+              <span>Academic Innovation Center</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 LearnSpace. All rights reserved. Crafted for the Web Essentials Project.</p>
+        <div class="footer-bottom-links">
+          <a href="#home">Privacy</a>
+          <a href="#about">Accessibility</a>
+          <a href="#home" class="footer-top-link">Back to top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Resource Preview Modal -->
+  <div class="modal-overlay" id="resourceModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="resourceModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeResourceModal" aria-label="Close resource preview">&times;</button>
+      <div class="modal-body" id="resourceModalContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Tutorial Viewer Modal -->
+  <div class="modal-overlay" id="tutorialModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="tutorialModalTitle">
+    <div class="modal-dialog modal-dialog-lg">
+      <button type="button" class="modal-close" id="closeTutorialModal" aria-label="Close tutorial viewer">&times;</button>
+      <div class="modal-body" id="tutorialModalContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Back To Top Button -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
